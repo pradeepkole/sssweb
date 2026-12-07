@@ -16,11 +16,14 @@ import {
 import { useApp } from "@/context/LanguageContext";
 import { COMPANY } from "@/data/company";
 import { FACILITY_SERVICES, MANPOWER_SERVICES, SECURITY_SERVICES } from "@/data/services";
+import { getLocalizedService } from "@/data/localizedServices";
+import { UI_COMMON_BY_LANG } from "@/data/localizedContent";
 import { LANGUAGE_OPTIONS } from "@/data/translations";
 import { assetUrl } from "@/lib/asset";
 
 export default function Header() {
   const { lang, setLang, t, openQuoteModal } = useApp();
+  const ui = UI_COMMON_BY_LANG[lang];
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -130,11 +133,11 @@ export default function Header() {
             }`}
           />
           <div className="leading-tight">
-            <div className="text-sm sm:text-base lg:text-lg font-extrabold tracking-tight text-[#0e1c5c] group-hover:text-[#0174be] transition">
-              SPEARHEAD SECURITY
+            <div className="text-sm sm:text-base lg:text-[17px] font-extrabold tracking-tight text-[#0e1c5c] group-hover:text-[#0174be] transition">
+              SPEARHEAD SECURITY SERVICE
             </div>
             <div className="text-[10px] sm:text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
-              Service • Since 2014 (PASARA Licensed)
+              {ui.brandSubline}
             </div>
           </div>
         </Link>
@@ -170,7 +173,7 @@ export default function Header() {
                       href={`/security-services/${srv.slug}`}
                       className="rounded px-2.5 py-1.5 text-xs font-medium text-[#0e1c5c] hover:bg-[#0e1c5c] hover:text-white transition"
                     >
-                      {srv.title}
+                      {getLocalizedService(srv.slug, lang, srv.title, srv.shortDesc).title}
                     </Link>
                   ))}
                 </div>
@@ -203,7 +206,7 @@ export default function Header() {
                     href={`/facility-service/${srv.slug}`}
                     className="block rounded px-3 py-2 text-xs font-medium text-[#0e1c5c] hover:bg-[#0d5202] hover:text-white transition"
                   >
-                    {srv.title}
+                    {getLocalizedService(srv.slug, lang, srv.title, srv.shortDesc).title}
                   </Link>
                 ))}
               </div>
@@ -235,7 +238,7 @@ export default function Header() {
                     href={`/manpower-service/${srv.slug}`}
                     className="block rounded px-3 py-2 text-xs font-medium text-[#0e1c5c] hover:bg-[#0e1c5c] hover:text-white transition"
                   >
-                    {srv.title}
+                    {getLocalizedService(srv.slug, lang, srv.title, srv.shortDesc).title}
                   </Link>
                 ))}
               </div>
@@ -288,7 +291,7 @@ export default function Header() {
             <div className="flex items-center justify-between border-b border-white/15 pb-3">
               <div className="flex items-center gap-2">
                 <img src={assetUrl("/images/spearhead-logo.png")} alt="Logo" className="h-9 w-9 bg-white rounded p-0.5" />
-                <span className="text-sm font-bold">SPEARHEAD</span>
+                <span className="text-xs font-bold">SPEARHEAD SECURITY SERVICE</span>
               </div>
               <button type="button" onClick={() => setMobileOpen(false)} className="p-1 text-white">
                 <X className="h-6 w-6" />
@@ -398,7 +401,7 @@ export default function Header() {
                 {t.nav.clients}
               </Link>
               <Link href="/career" className="block rounded px-3 py-2 hover:bg-white/10">
-                Career / Jobs
+                {ui.careerMenu}
               </Link>
               <Link href="/contact-us" className="block rounded px-3 py-2 hover:bg-white/10">
                 {t.nav.contact}

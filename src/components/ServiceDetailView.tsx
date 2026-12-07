@@ -4,6 +4,8 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Clock, ShieldCheck } from "lucide-react";
 import type { ServiceItem } from "@/data/services";
+import { useApp } from "@/context/LanguageContext";
+import { getLocalizedService } from "@/data/localizedServices";
 import QuickInquiryForm from "./QuickInquiryForm";
 import PageBanner from "./PageBanner";
 import { assetUrl } from "@/lib/asset";
@@ -21,14 +23,17 @@ export default function ServiceDetailView({
   parentTitle,
   parentHref,
 }: ServiceDetailViewProps) {
+  const { lang } = useApp();
+  const loc = getLocalizedService(service.slug, lang, service.title, service.shortDesc);
+
   return (
     <div>
       <PageBanner
-        title={service.title}
+        title={loc.title}
         subtitle={service.heroSubtitle}
         image={service.image}
         accent={service.category === "facility" ? "green" : "navy"}
-        breadcrumb={[{ label: parentTitle, href: parentHref }, { label: service.title }]}
+        breadcrumb={[{ label: parentTitle, href: parentHref }, { label: loc.title }]}
       />
 
       <section className="py-12 bg-[#f7f7f7]">
@@ -107,7 +112,7 @@ export default function ServiceDetailView({
                       href={`${parentHref}/${item.slug}`}
                       className="flex items-center justify-between rounded px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-[#e2eff4] hover:text-[#0e1c5c] transition"
                     >
-                      <span>{item.title}</span>
+                      <span>{getLocalizedService(item.slug, lang, item.title, item.shortDesc).title}</span>
                       <ArrowRight className="h-3.5 w-3.5 text-[#0174be]" />
                     </Link>
                   ))}

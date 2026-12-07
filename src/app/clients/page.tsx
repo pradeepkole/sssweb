@@ -1,12 +1,18 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Building2, MapPin, Search, ShieldCheck, Star } from "lucide-react";
+import { MapPin, Search, ShieldCheck, Star } from "lucide-react";
 import PageBanner from "@/components/PageBanner";
+import { useApp } from "@/context/LanguageContext";
 import { ALL_CLIENTS } from "@/data/clients";
-import { SAMPLE_TESTIMONIALS } from "@/data/company";
+import { TESTIMONIALS_BY_LANG } from "@/data/localizedContent";
+import { INNER_COPY } from "@/data/localizedInnerPages";
 
 export default function ClientsPage() {
+  const { lang } = useApp();
+  const copy = INNER_COPY[lang].clients;
+  const testimonials = TESTIMONIALS_BY_LANG[lang];
+
   const [query, setQuery] = useState("");
   const [sectorFilter, setSectorFilter] = useState("All");
   const [cityFilter, setCityFilter] = useState("All");
@@ -43,12 +49,11 @@ export default function ClientsPage() {
   return (
     <div>
       <PageBanner
-        title="Our Esteemed Clients (190+)"
-        subtitle="Trusted by leading industrial plants, foundries, textile mills, hospitals, banks, and universities."
-        breadcrumb={[{ label: "Clients" }]}
+        title={copy.bannerTitle}
+        subtitle={copy.bannerSub}
+        breadcrumb={[{ label: copy.bannerTitle }]}
       />
 
-      {/* Search & Filter Directory */}
       <section className="py-10 bg-[#f7f7f7]">
         <div className="mx-auto max-w-7xl px-4">
           <div className="rounded-lg bg-white p-5 shadow-md border border-slate-200">
@@ -59,7 +64,7 @@ export default function ClientsPage() {
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search client name or MIDC / city (e.g. Kirloskar, Kagal, Hospital)..."
+                  placeholder={copy.searchPlaceholder}
                   className="w-full rounded border border-slate-300 pl-9 pr-3 py-2 text-sm focus:border-[#21a9e1] focus:outline-none"
                 />
               </div>
@@ -72,7 +77,7 @@ export default function ClientsPage() {
                 >
                   {sectors.map((s) => (
                     <option key={s} value={s}>
-                      {s === "All" ? "All Sectors (Industrial, Hospital, Education...)" : s}
+                      {s === "All" ? copy.allSectors : s}
                     </option>
                   ))}
                 </select>
@@ -86,7 +91,7 @@ export default function ClientsPage() {
                 >
                   {topCities.map((c) => (
                     <option key={c} value={c}>
-                      {c === "All" ? "All Locations" : c}
+                      {c === "All" ? copy.allLocations : c}
                     </option>
                   ))}
                 </select>
@@ -95,8 +100,8 @@ export default function ClientsPage() {
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
               <span>
-                Showing <strong className="text-[#0e1c5c]">{filtered.length}</strong> of{" "}
-                <strong>{ALL_CLIENTS.length}</strong> verified client installations
+                {copy.showingPrefix} <strong className="text-[#0e1c5c]">{filtered.length}</strong>{" "}
+                {copy.ofText} <strong>{ALL_CLIENTS.length}</strong> {copy.verifiedSuffix}
               </span>
               {(query || sectorFilter !== "All" || cityFilter !== "All") && (
                 <button
@@ -108,13 +113,12 @@ export default function ClientsPage() {
                   }}
                   className="font-semibold text-[#0174be] hover:underline cursor-pointer"
                 >
-                  Reset Filters
+                  {copy.resetBtn}
                 </button>
               )}
             </div>
           </div>
 
-          {/* Clients Grid */}
           <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((client) => (
               <div
@@ -140,16 +144,13 @@ export default function ClientsPage() {
         </div>
       </section>
 
-      {/* Representative Testimonials */}
       <section className="py-12 bg-white border-t border-slate-200">
         <div className="mx-auto max-w-7xl px-4">
           <div className="mid-title mb-6">
-            <h2 className="text-2xl font-extrabold text-[#0e1c5c] uppercase">
-              Client Appreciation & Feedback (Representative Samples)
-            </h2>
+            <h2 className="text-2xl font-extrabold text-[#0e1c5c] uppercase">{copy.reviewsHeading}</h2>
           </div>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {SAMPLE_TESTIMONIALS.map((item) => (
+            {testimonials.map((item) => (
               <div key={item.id} className="rounded-lg border border-slate-200 bg-[#f7f7f7] p-6">
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center gap-1 rounded bg-[#0e1c5c] px-2.5 py-0.5 text-[11px] font-bold text-white">

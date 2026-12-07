@@ -3,21 +3,24 @@
 import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import PageBanner from "@/components/PageBanner";
-import { FAQ_ITEMS } from "@/data/company";
+import { useApp } from "@/context/LanguageContext";
+import { INNER_COPY } from "@/data/localizedInnerPages";
 
 export default function FaqPage() {
+  const { lang } = useApp();
+  const copy = INNER_COPY[lang].faq;
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
     <div>
       <PageBanner
-        title="Frequently Asked Questions"
-        subtitle="Clear answers on PASARA licensing, shift pricing, statutory compliance, and rapid deployment."
-        breadcrumb={[{ label: "FAQ" }]}
+        title={copy.bannerTitle}
+        subtitle={copy.bannerSub}
+        breadcrumb={[{ label: copy.bannerTitle }]}
       />
       <section className="py-12 bg-[#f7f7f7]">
         <div className="mx-auto max-w-4xl px-4 space-y-3">
-          {FAQ_ITEMS.map((item, idx) => (
+          {copy.items.map((item, idx) => (
             <div key={item.q} className="rounded-lg border border-slate-200 bg-white overflow-hidden shadow-2xs">
               <button
                 type="button"

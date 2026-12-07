@@ -20,12 +20,14 @@ import {
 import { useApp } from "@/context/LanguageContext";
 import QuickInquiryForm from "@/components/QuickInquiryForm";
 import { CorporateAVPlayer } from "@/components/CorporateAVPlayer";
+import { COMPANY } from "@/data/company";
 import {
-  COMPANY,
-  CONCERNS_LIST,
-  SAMPLE_TESTIMONIALS,
-  WHY_CHOOSE_POINTS,
-} from "@/data/company";
+  CONCERNS_BY_LANG,
+  TESTIMONIALS_BY_LANG,
+  UI_COMMON_BY_LANG,
+  WHY_CHOOSE_BY_LANG,
+} from "@/data/localizedContent";
+import { getLocalizedService } from "@/data/localizedServices";
 import { FEATURED_CLIENT_LOGOS } from "@/data/clients";
 import {
   FACILITY_SERVICES,
@@ -35,10 +37,15 @@ import {
 import { assetUrl } from "@/lib/asset";
 
 export default function HomePage() {
-  const { t, openQuoteModal, openVideoModal } = useApp();
+  const { lang, t, openQuoteModal, openVideoModal } = useApp();
   const [heroIdx, setHeroIdx] = useState(0);
   const [concernIdx, setConcernIdx] = useState(0);
   const [testimonialIdx, setTestimonialIdx] = useState(0);
+
+  const ui = UI_COMMON_BY_LANG[lang];
+  const concernsList = CONCERNS_BY_LANG[lang];
+  const whyChoosePoints = WHY_CHOOSE_BY_LANG[lang];
+  const testimonials = TESTIMONIALS_BY_LANG[lang];
 
   const group1 = SECURITY_SERVICES.filter((s) => s.group === "personnel");
   const group2 = SECURITY_SERVICES.filter((s) => s.group === "vertical");
@@ -46,11 +53,11 @@ export default function HomePage() {
   useEffect(() => {
     const heroTimer = setInterval(() => setHeroIdx((p) => (p + 1) % 2), 6000);
     const concernTimer = setInterval(
-      () => setConcernIdx((p) => (p + 1) % CONCERNS_LIST.length),
+      () => setConcernIdx((p) => (p + 1) % concernsList.length),
       4200
     );
     const testTimer = setInterval(
-      () => setTestimonialIdx((p) => (p + 1) % SAMPLE_TESTIMONIALS.length),
+      () => setTestimonialIdx((p) => (p + 1) % testimonials.length),
       6500
     );
     return () => {
@@ -58,7 +65,7 @@ export default function HomePage() {
       clearInterval(concernTimer);
       clearInterval(testTimer);
     };
-  }, []);
+  }, [concernsList.length, testimonials.length]);
 
   const heroSlides = [
     {
@@ -81,7 +88,7 @@ export default function HomePage() {
   ];
 
   const activeSlide = heroSlides[heroIdx];
-  const activeTestimonial = SAMPLE_TESTIMONIALS[testimonialIdx];
+  const activeTestimonial = testimonials[testimonialIdx] || testimonials[0];
 
   return (
     <div className="w-full">
@@ -109,7 +116,7 @@ export default function HomePage() {
               {activeSlide.title}
             </h1>
             <p className="mt-3 text-sm sm:text-base text-slate-200 max-w-xl">
-              {COMPANY.name} — {COMPANY.tagline}. Serving Kolhapur, Sangli, Pune, Mumbai, Goa & Belagavi.
+              {ui.heroSubline}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <a
@@ -131,7 +138,6 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Carousel Controls & Dots */}
         <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2">
           {heroSlides.map((_, idx) => (
             <button
@@ -151,12 +157,10 @@ export default function HomePage() {
       <section className="relative bg-[#f7f7f7] py-12 lg:py-16">
         <div className="mx-auto max-w-7xl px-4">
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-            {/* Left 5 cols: Quick Contact Card */}
             <div className="lg:col-span-5">
               <QuickInquiryForm />
             </div>
 
-            {/* Right 7 cols: Welcome to Spearhead */}
             <div className="lg:col-span-7 lg:pl-4">
               <div className="mid-title">
                 <span className="text-xs font-bold tracking-widest text-[#0174be] uppercase">
@@ -193,7 +197,7 @@ export default function HomePage() {
                   href="/about-us#compliance"
                   className="text-xs font-bold text-[#0174be] underline underline-offset-4 hover:text-[#0e1c5c]"
                 >
-                  View PASARA & Statutory Registrations →
+                  {ui.viewComplianceLink}
                 </Link>
               </div>
             </div>
@@ -201,7 +205,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. STATS / COUNTERS BAR (5 Equal Columns) */}
+      {/* 4. STATS / COUNTERS BAR */}
       <section className="border-y border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-4">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
@@ -215,7 +219,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. SECURITY SERVICES GRID (Group 1: 8 Cards -> Grey Divider -> Group 2: 8 Cards) */}
+      {/* 5. SECURITY SERVICES GRID */}
       <section id="security-grid" className="bg-white py-14">
         <div className="mx-auto max-w-7xl px-4">
           <div className="mx-auto max-w-3xl text-center">
@@ -228,63 +232,74 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Group 1: 8 Personnel & Specialized Security Cards */}
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {group1.map((srv) => (
-              <Link key={srv.slug} href={`/security-services/${srv.slug}`} className="service-card group overflow-hidden flex flex-col">
-                <div className="relative h-48 w-full overflow-hidden">
-                  <img
-                    src={assetUrl(srv.image)}
-                    alt={srv.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#06134b]/95 via-[#06134b]/60 to-transparent p-3.5 pt-10">
-                    <h3 className="text-sm font-bold tracking-wide text-white uppercase">{srv.title}</h3>
+            {group1.map((srv) => {
+              const loc = getLocalizedService(srv.slug, lang, srv.title, srv.shortDesc);
+              return (
+                <Link
+                  key={srv.slug}
+                  href={`/security-services/${srv.slug}`}
+                  className="service-card group overflow-hidden flex flex-col"
+                >
+                  <div className="relative h-48 w-full overflow-hidden">
+                    <img
+                      src={assetUrl(srv.image)}
+                      alt={loc.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#06134b]/95 via-[#06134b]/60 to-transparent p-3.5 pt-10">
+                      <h3 className="text-sm font-bold tracking-wide text-white uppercase">{loc.title}</h3>
+                    </div>
                   </div>
-                </div>
-                <div className="flex flex-1 flex-col justify-between p-4">
-                  <p className="text-xs leading-relaxed text-slate-600 line-clamp-3">{srv.shortDesc}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#0174be] group-hover:text-[#0e1c5c]">
-                    Explore Service <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </Link>
-            ))}
+                  <div className="flex flex-1 flex-col justify-between p-4">
+                    <p className="text-xs leading-relaxed text-slate-600 line-clamp-3">{loc.shortDesc}</p>
+                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#0174be] group-hover:text-[#0e1c5c]">
+                      {ui.exploreService} <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
 
-          {/* Dark Grey Divider Banner with Downward Arrow */}
           <div className="relative my-10 rounded-md bg-[#626262] px-6 py-5 text-center text-white shadow-md">
             <p className="text-sm sm:text-base font-semibold tracking-wide">{t.sections.dividerBanner}</p>
             <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 border-x-[14px] border-t-[14px] border-x-transparent border-t-[#626262]" />
           </div>
 
-          {/* Group 2: 8 Industry Vertical Cards */}
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {group2.map((srv) => (
-              <Link key={srv.slug} href={`/security-services/${srv.slug}`} className="service-card group overflow-hidden flex flex-col">
-                <div className="relative h-48 w-full overflow-hidden">
-                  <img
-                    src={assetUrl(srv.image)}
-                    alt={srv.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#06134b]/95 via-[#06134b]/60 to-transparent p-3.5 pt-10">
-                    <h3 className="text-sm font-bold tracking-wide text-white uppercase">{srv.title}</h3>
+            {group2.map((srv) => {
+              const loc = getLocalizedService(srv.slug, lang, srv.title, srv.shortDesc);
+              return (
+                <Link
+                  key={srv.slug}
+                  href={`/security-services/${srv.slug}`}
+                  className="service-card group overflow-hidden flex flex-col"
+                >
+                  <div className="relative h-48 w-full overflow-hidden">
+                    <img
+                      src={assetUrl(srv.image)}
+                      alt={loc.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#06134b]/95 via-[#06134b]/60 to-transparent p-3.5 pt-10">
+                      <h3 className="text-sm font-bold tracking-wide text-white uppercase">{loc.title}</h3>
+                    </div>
                   </div>
-                </div>
-                <div className="flex flex-1 flex-col justify-between p-4">
-                  <p className="text-xs leading-relaxed text-slate-600 line-clamp-3">{srv.shortDesc}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#0174be] group-hover:text-[#0e1c5c]">
-                    Explore Sector <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </Link>
-            ))}
+                  <div className="flex flex-1 flex-col justify-between p-4">
+                    <p className="text-xs leading-relaxed text-slate-600 line-clamp-3">{loc.shortDesc}</p>
+                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#0174be] group-hover:text-[#0e1c5c]">
+                      {ui.exploreSector} <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 6. FACILITY MANAGEMENT SERVICE (Deep Green #0d5202 Band + Light Green #89d96a Cards) */}
+      {/* 6. FACILITY MANAGEMENT SERVICE */}
       <section className="bg-[#0d5202] py-14 text-white">
         <div className="mx-auto max-w-7xl px-4">
           <div className="mx-auto max-w-3xl text-center">
@@ -298,37 +313,40 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {FACILITY_SERVICES.map((srv) => (
-              <Link
-                key={srv.slug}
-                href={`/facility-service/${srv.slug}`}
-                className="group overflow-hidden rounded-lg bg-[#89d96a] text-slate-900 shadow-lg transition hover:-translate-y-1 hover:shadow-2xl flex flex-col"
-              >
-                <div className="relative h-52 w-full overflow-hidden">
-                  <img
-                    src={assetUrl(srv.image)}
-                    alt={srv.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0d5202]/95 to-transparent p-3.5 pt-8">
-                    <h3 className="text-base font-extrabold text-white uppercase">{srv.title}</h3>
+            {FACILITY_SERVICES.map((srv) => {
+              const loc = getLocalizedService(srv.slug, lang, srv.title, srv.shortDesc);
+              return (
+                <Link
+                  key={srv.slug}
+                  href={`/facility-service/${srv.slug}`}
+                  className="group overflow-hidden rounded-lg bg-[#89d96a] text-slate-900 shadow-lg transition hover:-translate-y-1 hover:shadow-2xl flex flex-col"
+                >
+                  <div className="relative h-52 w-full overflow-hidden">
+                    <img
+                      src={assetUrl(srv.image)}
+                      alt={loc.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0d5202]/95 to-transparent p-3.5 pt-8">
+                      <h3 className="text-base font-extrabold text-white uppercase">{loc.title}</h3>
+                    </div>
                   </div>
-                </div>
-                <div className="flex flex-1 flex-col justify-between p-5">
-                  <p className="text-xs sm:text-sm font-medium leading-relaxed text-slate-900">
-                    {srv.shortDesc}
-                  </p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-[#0d5202]">
-                    View Details <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </Link>
-            ))}
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <p className="text-xs sm:text-sm font-medium leading-relaxed text-slate-900">
+                      {loc.shortDesc}
+                    </p>
+                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-[#0d5202]">
+                      {ui.viewDetails} <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 7. MANPOWER SERVICES (Dark Navy #0e1c5c Band + 3 Cards) */}
+      {/* 7. MANPOWER SERVICES */}
       <section className="bg-[#0e1c5c] py-14 text-white">
         <div className="mx-auto max-w-7xl px-4">
           <div className="mx-auto max-w-3xl text-center">
@@ -342,30 +360,33 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {MANPOWER_SERVICES.map((srv) => (
-              <Link
-                key={srv.slug}
-                href={`/manpower-service/${srv.slug}`}
-                className="service-card group overflow-hidden text-slate-800 flex flex-col"
-              >
-                <div className="relative h-52 w-full overflow-hidden">
-                  <img
-                    src={assetUrl(srv.image)}
-                    alt={srv.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#06134b]/95 to-transparent p-3.5 pt-8">
-                    <h3 className="text-base font-bold text-white uppercase">{srv.title}</h3>
+            {MANPOWER_SERVICES.map((srv) => {
+              const loc = getLocalizedService(srv.slug, lang, srv.title, srv.shortDesc);
+              return (
+                <Link
+                  key={srv.slug}
+                  href={`/manpower-service/${srv.slug}`}
+                  className="service-card group overflow-hidden text-slate-800 flex flex-col"
+                >
+                  <div className="relative h-52 w-full overflow-hidden">
+                    <img
+                      src={assetUrl(srv.image)}
+                      alt={loc.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#06134b]/95 to-transparent p-3.5 pt-8">
+                      <h3 className="text-base font-bold text-white uppercase">{loc.title}</h3>
+                    </div>
                   </div>
-                </div>
-                <div className="flex flex-1 flex-col justify-between p-5">
-                  <p className="text-xs sm:text-sm leading-relaxed text-slate-600">{srv.shortDesc}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#0174be]">
-                    Explore Manpower <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </Link>
-            ))}
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <p className="text-xs sm:text-sm leading-relaxed text-slate-600">{loc.shortDesc}</p>
+                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#0174be]">
+                      {ui.exploreManpower} <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -384,10 +405,11 @@ export default function HomePage() {
                 {t.sections.trainingDesc}
               </p>
               <div className="mt-5 grid grid-cols-2 gap-3 text-xs font-semibold text-[#0e1c5c]">
-                <div className="rounded bg-sky-50 p-3 border border-sky-100">✓ Fire Safety & Hose Drill</div>
-                <div className="rounded bg-sky-50 p-3 border border-sky-100">✓ Gate & Challan Auditing</div>
-                <div className="rounded bg-sky-50 p-3 border border-sky-100">✓ Visitor Etiquette & Frisking</div>
-                <div className="rounded bg-sky-50 p-3 border border-sky-100">✓ Emergency First Aid & Evacuation</div>
+                {ui.trainingBullets.map((item) => (
+                  <div key={item} className="rounded bg-sky-50 p-3 border border-sky-100">
+                    {item}
+                  </div>
+                ))}
               </div>
               <div className="mt-6">
                 <Link href="/training" className="btn-arrow-grey">
@@ -400,7 +422,7 @@ export default function HomePage() {
               <div className="relative h-72 w-72 sm:h-96 sm:w-96 overflow-hidden rounded-full border-8 border-[#e2eff4] shadow-2xl">
                 <img
                   src={assetUrl("/images/training-drill.jpg")}
-                  alt="Spearhead Security Guard Fire & Parade Training"
+                  alt="Spearhead Security Service Guard Fire & Parade Training"
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -409,7 +431,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. COMPARISON SECTION: MANY CONCERNS vs ONE SOLUTION */}
+      {/* 9. COMPARISON SECTION */}
       <section className="bg-gradient-to-b from-[#eef4f8] to-[#dfe9f2] py-14">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-center text-2xl sm:text-3xl font-extrabold text-[#0e1c5c] uppercase">
@@ -417,7 +439,6 @@ export default function HomePage() {
           </h2>
 
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {/* Many Concerns Card (Red-bordered rotating carousel) */}
             <div className="flex flex-col justify-between rounded-lg border-2 border-rose-500 bg-white p-6 shadow-md">
               <div>
                 <div className="flex items-center justify-between border-b border-rose-100 pb-3">
@@ -426,30 +447,29 @@ export default function HomePage() {
                     {t.sections.manyConcerns}
                   </span>
                   <span className="rounded-full bg-rose-100 px-2.5 py-0.5 text-[11px] font-bold text-rose-700">
-                    {concernIdx + 1} / {CONCERNS_LIST.length}
+                    {concernIdx + 1} / {concernsList.length}
                   </span>
                 </div>
                 <p className="mt-6 min-h-[84px] text-base sm:text-lg font-semibold leading-relaxed text-slate-800">
-                  “{CONCERNS_LIST[concernIdx]}”
+                  “{concernsList[concernIdx % concernsList.length]}”
                 </p>
               </div>
 
               <div className="mt-6 flex items-center gap-2">
-                {CONCERNS_LIST.map((_, i) => (
+                {concernsList.map((_, i) => (
                   <button
                     key={i}
                     type="button"
                     onClick={() => setConcernIdx(i)}
                     aria-label={`Concern ${i + 1}`}
                     className={`h-2 rounded-full transition-all cursor-pointer ${
-                      i === concernIdx ? "w-7 bg-rose-500" : "w-2 bg-rose-200"
+                      i === concernIdx % concernsList.length ? "w-7 bg-rose-500" : "w-2 bg-rose-200"
                     }`}
                   />
                 ))}
               </div>
             </div>
 
-            {/* One Solution Card (Green-bordered) */}
             <div className="flex flex-col justify-between rounded-lg border-2 border-emerald-600 bg-white p-6 shadow-md">
               <div>
                 <div className="flex items-center justify-between border-b border-emerald-100 pb-3">
@@ -458,7 +478,7 @@ export default function HomePage() {
                     {t.sections.oneSolution}
                   </span>
                   <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
-                    SPEARHEAD GUARANTEE
+                    {ui.guaranteeBadge}
                   </span>
                 </div>
                 <p className="mt-6 text-sm sm:text-base font-medium leading-relaxed text-slate-700">
@@ -467,9 +487,11 @@ export default function HomePage() {
               </div>
 
               <div className="mt-6 flex flex-wrap gap-2 text-xs font-bold text-emerald-700">
-                <span className="rounded bg-emerald-50 px-2.5 py-1">✓ PASARA Licensed</span>
-                <span className="rounded bg-emerald-50 px-2.5 py-1">✓ 24x7 Night Audit</span>
-                <span className="rounded bg-emerald-50 px-2.5 py-1">✓ Instant Relievers</span>
+                {ui.oneSolutionBadges.map((b) => (
+                  <span key={b} className="rounded bg-emerald-50 px-2.5 py-1">
+                    {b}
+                  </span>
+                ))}
               </div>
             </div>
           </div>
@@ -489,7 +511,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 10. WHY CHOOSE SPEARHEAD SPLIT SECTION */}
+      {/* 10. WHY CHOOSE SPEARHEAD */}
       <section className="bg-white py-14">
         <div className="mx-auto max-w-7xl px-4">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
@@ -497,7 +519,7 @@ export default function HomePage() {
               <div className="relative h-72 w-72 sm:h-96 sm:w-96 overflow-hidden rounded-full border-8 border-[#e2eff4] shadow-2xl">
                 <img
                   src={assetUrl("/images/lady-guard.jpg")}
-                  alt="Spearhead Lady Security Guard on Corporate Duty"
+                  alt="Spearhead Security Service Lady Guard on Corporate Duty"
                   className="h-full w-full object-cover object-top"
                 />
               </div>
@@ -511,7 +533,7 @@ export default function HomePage() {
               </div>
 
               <ul className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {WHY_CHOOSE_POINTS.map((point) => (
+                {whyChoosePoints.map((point) => (
                   <li key={point} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
                     <CheckCircle2 className="h-4 w-4 text-[#21a9e1] shrink-0 mt-0.5" />
                     <span>{point}</span>
@@ -529,7 +551,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 11. FEATURED INTERACTIVE ANIMATED CORPORATE AV PLAYER */}
+      {/* 11. FEATURED INTERACTIVE CORPORATE AV PLAYER */}
       <section className="bg-[#f7f7f7] py-14 border-t border-slate-200">
         <div className="mx-auto max-w-5xl px-4">
           <div className="mb-8 text-center">
@@ -553,13 +575,12 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            {/* Left: Interactive Operational Spotlight Card */}
             <div className="lg:col-span-5">
               <div className="overflow-hidden rounded-xl bg-[#0e1c5c] text-white shadow-xl">
                 <div className="relative h-56 w-full overflow-hidden">
                   <img
                     src={assetUrl("/images/service-industrial.jpg")}
-                    alt="Spearhead Operational Excellence"
+                    alt="Spearhead Security Service Operational Excellence"
                     className="h-full w-full object-cover opacity-75"
                   />
                   <div className="absolute inset-0 bg-[#06134b]/50 flex items-center justify-center">
@@ -569,23 +590,22 @@ export default function HomePage() {
                       className="flex items-center gap-2 rounded-full bg-[#21a9e1] px-5 py-3 text-xs font-bold uppercase text-white shadow-2xl hover:bg-amber-500 transition cursor-pointer"
                     >
                       <PlayCircle className="h-5 w-5" />
-                      Watch Client Story AV
+                      {ui.watchClientStory}
                     </button>
                   </div>
                 </div>
                 <div className="p-5">
                   <div className="flex items-center gap-2 text-xs font-bold text-amber-300 uppercase">
                     <Award className="h-4 w-4" />
-                    190+ Industrial & Institutional Installations
+                    {ui.operationalSpotlightTitle}
                   </div>
                   <p className="mt-2 text-xs text-slate-200 leading-relaxed">
-                    Trusted by major foundries, textile clusters, multi-specialty hospitals, sugar factories, and universities since 2014.
+                    {ui.operationalSpotlightDesc}
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Right: Speech Bubble Carousel */}
             <div className="lg:col-span-7">
               <div className="speech-bubble rounded-xl bg-white p-6 sm:p-8 shadow-lg border border-slate-200">
                 <div className="flex items-center justify-between">
@@ -613,9 +633,7 @@ export default function HomePage() {
                   <button
                     type="button"
                     onClick={() =>
-                      setTestimonialIdx(
-                        (p) => (p - 1 + SAMPLE_TESTIMONIALS.length) % SAMPLE_TESTIMONIALS.length
-                      )
+                      setTestimonialIdx((p) => (p - 1 + testimonials.length) % testimonials.length)
                     }
                     aria-label="Previous testimonial"
                     className="flex h-9 w-9 items-center justify-center rounded-full border border-[#0e1c5c] bg-white text-[#0e1c5c] hover:bg-[#0e1c5c] hover:text-white transition cursor-pointer"
@@ -624,7 +642,7 @@ export default function HomePage() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setTestimonialIdx((p) => (p + 1) % SAMPLE_TESTIMONIALS.length)}
+                    onClick={() => setTestimonialIdx((p) => (p + 1) % testimonials.length)}
                     aria-label="Next testimonial"
                     className="flex h-9 w-9 items-center justify-center rounded-full border border-[#0e1c5c] bg-white text-[#0e1c5c] hover:bg-[#0e1c5c] hover:text-white transition cursor-pointer"
                   >
@@ -637,7 +655,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 13. CLIENTS LOGO CAROUSEL (190+ Real Clients Preview) */}
+      {/* 13. CLIENTS LOGO CAROUSEL (Company names kept in English as requested) */}
       <section className="bg-white py-14 overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 text-center">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0e1c5c] uppercase">

@@ -126,7 +126,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
     },
     hero: {
       slide1Overline: "IT'S TIME TO UPGRADE YOUR SECURITY",
-      slide1Title: "SWITCH TO SPEARHEAD SECURITY",
+      slide1Title: "SWITCH TO SPEARHEAD SECURITY SERVICE",
       slide1Cta: "REQUEST FREE SITE SURVEY",
       slide2Overline: "PASARA LICENSED • SINCE 2014 • 190+ CLIENTS",
       slide2Title: "VIGILANCE • DISCIPLINE • TRUST",
@@ -234,7 +234,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
     },
     hero: {
       slide1Overline: "तुमची सुरक्षा व्यवस्था अधिक सक्षम करण्याची हीच वेळ आहे",
-      slide1Title: "स्पिअरहेड सिक्युरिटीची निवड करा",
+      slide1Title: "स्पिअरहेड सिक्युरिटी सर्व्हिसची निवड करा",
       slide1Cta: "मोफत साईट सर्वे बुक करा",
       slide2Overline: "PASARA परवानाधारक • २०१४ पासून • १९०+ क्लायंट्स",
       slide2Title: "सतर्कता • शिस्त • विश्वास (२०१४ पासून)",
@@ -342,7 +342,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
     },
     hero: {
       slide1Overline: "अपनी सुरक्षा व्यवस्था को अपग्रेड करने का सही समय",
-      slide1Title: "स्पीयरहेड सिक्योरिटी चुनें",
+      slide1Title: "स्पीयरहेड सिक्योरिटी सर्विस चुनें",
       slide1Cta: "फ्री साइट सर्वे बुक करें",
       slide2Overline: "PASARA लाइसेंस प्राप्त • 2014 से • 190+ क्लाइंट्स",
       slide2Title: "सतर्कता • अनुशासन • विश्वास (2014 से)",
@@ -450,7 +450,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
     },
     hero: {
       slide1Overline: "ನಿಮ್ಮ ಭದ್ರತಾ ವ್ಯವಸ್ಥೆಯನ್ನು ಮೇಲ್ದರ್ಜೆಗೇರಿಸುವ ಸಮಯ",
-      slide1Title: "ಸ್ಪಿಯರ್‌ಹೆಡ್ ಸೆಕ್ಯುರಿಟಿಗೆ ಬದಲಾಗಿ",
+      slide1Title: "ಸ್ಪಿಯರ್‌ಹೆಡ್ ಸೆಕ್ಯುರಿಟಿ ಸರ್ವಿಸ್‌ಗೆ ಬದಲಾಗಿ",
       slide1Cta: "ಉಚಿತ ಸೈಟ್ ಸಮೀಕ್ಷೆ ಪಡೆಯಿರಿ",
       slide2Overline: "PASARA ಪರವಾನಗಿ • 2014 ರಿಂದ • 190+ ಗ್ರಾಹಕರು",
       slide2Title: "ಜಾಗರೂಕತೆ • ಶಿಸ್ತು • ನಂಬಿಕೆ (2014 ರಿಂದ)",

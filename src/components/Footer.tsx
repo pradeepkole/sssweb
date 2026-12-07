@@ -6,9 +6,10 @@ import { Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { useApp } from "@/context/LanguageContext";
 import { BLOG_POSTS, BRANCHES, COMPANY } from "@/data/company";
 import { FACILITY_SERVICES, MANPOWER_SERVICES, SECURITY_SERVICES } from "@/data/services";
+import { getLocalizedService } from "@/data/localizedServices";
 
 export default function Footer() {
-  const { t } = useApp();
+  const { lang, t } = useApp();
 
   return (
     <footer className="bg-[#06134b] text-slate-200 no-print">
@@ -26,7 +27,7 @@ export default function Footer() {
                   href={`/security-services/${srv.slug}`}
                   className="text-slate-300 hover:text-[#21a9e1] transition truncate"
                 >
-                  ▸ {srv.title}
+                  ▸ {getLocalizedService(srv.slug, lang, srv.title, srv.shortDesc).title}
                 </Link>
               ))}
             </div>
@@ -41,7 +42,7 @@ export default function Footer() {
               {FACILITY_SERVICES.map((srv) => (
                 <li key={srv.slug}>
                   <Link href={`/facility-service/${srv.slug}`} className="text-slate-300 hover:text-[#89d96a] transition">
-                    ▸ {srv.title}
+                    ▸ {getLocalizedService(srv.slug, lang, srv.title, srv.shortDesc).title}
                   </Link>
                 </li>
               ))}
@@ -54,7 +55,7 @@ export default function Footer() {
               {MANPOWER_SERVICES.map((srv) => (
                 <li key={srv.slug}>
                   <Link href={`/manpower-service/${srv.slug}`} className="text-slate-300 hover:text-[#21a9e1] transition">
-                    ▸ {srv.title}
+                    ▸ {getLocalizedService(srv.slug, lang, srv.title, srv.shortDesc).title}
                   </Link>
                 </li>
               ))}

@@ -5,6 +5,9 @@ import Link from "next/link";
 import { CheckCircle2, Mail, MessageCircle, Send } from "lucide-react";
 import { useApp } from "@/context/LanguageContext";
 import { COMPANY } from "@/data/company";
+import { UI_COMMON_BY_LANG } from "@/data/localizedContent";
+import { ALL_SERVICES } from "@/data/services";
+import { getLocalizedService } from "@/data/localizedServices";
 
 interface QuickInquiryFormProps {
   defaultService?: string;
@@ -33,7 +36,8 @@ export default function QuickInquiryForm({
   compact = false,
   onSuccessClose,
 }: QuickInquiryFormProps) {
-  const { t } = useApp();
+  const { lang, t } = useApp();
+  const ui = UI_COMMON_BY_LANG[lang];
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -131,7 +135,7 @@ export default function QuickInquiryForm({
       <div className="bg-[#0e1c5c] px-5 py-3.5 text-center">
         <h3 className="text-lg font-bold tracking-wide text-white uppercase">{t.quickForm.header}</h3>
         <p className="text-[11px] text-sky-200 mt-0.5">
-          Direct to {COMPANY.email} & WhatsApp {COMPANY.mobileDisplay}
+          {ui.formDirectTo} {COMPANY.email} & WhatsApp {COMPANY.mobileDisplay}
         </p>
       </div>
       <form onSubmit={handleSubmit} className={compact ? "space-y-2.5 p-4" : "space-y-3 p-5"}>
@@ -171,15 +175,17 @@ export default function QuickInquiryForm({
               onChange={(e) => setService(e.target.value)}
               className="w-full rounded border border-slate-300 bg-white px-2.5 py-2 text-xs text-slate-800 focus:border-[#21a9e1] focus:outline-none"
             >
-              {SERVICE_CHOICES.map((item) => (
-                <option key={item} value={item}>
-                  {item}
+              {ALL_SERVICES.slice(0, 14).map((item) => (
+                <option key={item.slug} value={item.title}>
+                  {getLocalizedService(item.slug, lang, item.title, item.shortDesc).title}
                 </option>
               ))}
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-[11px] font-semibold text-slate-600">City / Branch</label>
+            <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+              {ui.formCityLabel}
+            </label>
             <select
               value={city}
               onChange={(e) => setCity(e.target.value)}
@@ -229,7 +235,7 @@ export default function QuickInquiryForm({
             rows={2}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Number of guards / shift hours (08h or 12h) / site requirement (optional)"
+            placeholder={ui.formMessagePlaceholder}
             className="w-full rounded border border-slate-300 px-3 py-1.5 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#21a9e1] focus:outline-none"
           />
         )}

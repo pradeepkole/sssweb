@@ -17,155 +17,8 @@ import {
   X,
 } from "lucide-react";
 import { useApp, type VideoMode } from "@/context/LanguageContext";
-import { COMPANY } from "@/data/company";
+import { AV_DECKS_BY_LANG, UI_COMMON_BY_LANG } from "@/data/localizedContent";
 import { assetUrl } from "@/lib/asset";
-
-interface Scene {
-  id: number;
-  tag: string;
-  title: string;
-  subtitle: string;
-  statValue?: string;
-  statLabel?: string;
-  image: string;
-  bullets?: string[];
-}
-
-const DECKS: Record<Exclude<VideoMode, null>, Scene[]> = {
-  corporate: [
-    {
-      id: 1,
-      tag: "CORPORATE AV • EST. 2014",
-      title: "SPEARHEAD SECURITY SERVICE",
-      subtitle: "Vigilance • Discipline • Trust Since 2014 — Headquartered in Jaysingpur (Kolhapur), Protecting Enterprises Across Maharashtra, Goa & Karnataka.",
-      statValue: "12+ YRS",
-      statLabel: "Trusted Operational Excellence",
-      image: "/images/hero-guard.jpg",
-    },
-    {
-      id: 2,
-      tag: "STATUTORY STRENGTH",
-      title: "100% PASARA & LABOUR COMPLIANT",
-      subtitle: "Licensed under PASARA Act 2007 (PSA/L/15/MH/2022/JAN/3/1499) with full EPFO (PF), ESIC, GST, Contract Labour & UDYAM registrations.",
-      statValue: "100%",
-      statLabel: "Audit-Ready Documentation",
-      image: "/images/hero-team.jpg",
-      bullets: ["PASARA Act 2007 Licensed", "Monthly PF & ESIC Challans", "Police-Verified Personnel"],
-    },
-    {
-      id: 3,
-      tag: "SCALE & FOOTPRINT",
-      title: "2000+ TRAINED MANPOWER • 190+ CLIENTS",
-      subtitle: "Active hubs in Kolhapur, Sangli, Pune, Mumbai, Goa & Belagavi safeguarding leading factories, hospitals, banks, and universities.",
-      statValue: "190+",
-      statLabel: "Industrial & Institutional Clients",
-      image: "/images/service-industrial.jpg",
-    },
-    {
-      id: 4,
-      tag: "TRAINING & READINESS",
-      title: "DRILLED FOR REAL EMERGENCIES",
-      subtitle: "Every guard completes gate-control, fire-hose drill, first aid, weighbridge inspection, and courteous visitor-handling modules.",
-      statValue: "24×7",
-      statLabel: "Surprise Night Supervision",
-      image: "/images/training-drill.jpg",
-    },
-    {
-      id: 5,
-      tag: "ALL-IN-ONE PARTNER",
-      title: "ARMED, CIVILIAN, LADY GUARDS & FACILITY",
-      subtitle: "From Armed Bank Guards, Ex-Servicemen & VIP Bouncers to Housekeeping Teams and Skilled/Unskilled Industrial Manpower.",
-      statValue: "4 VERTICALS",
-      statLabel: "Security • Armed • Facility • Manpower",
-      image: "/images/lady-guard.jpg",
-    },
-    {
-      id: 6,
-      tag: "PARTNER WITH US",
-      title: "BOOK YOUR FREE SITE SECURITY SURVEY",
-      subtitle: `Call ${COMPANY.phoneLandline} or ${COMPANY.mobileDisplay} • Email ${COMPANY.email}`,
-      statValue: "48 HRS",
-      statLabel: "Rapid Deployment & Resolution",
-      image: "/images/service-armed.jpg",
-    },
-  ],
-  intro: [
-    {
-      id: 1,
-      tag: "INTRODUCTION FILM",
-      title: "WHO WE ARE — SPEARHEAD SECURITY",
-      subtitle: "Founded in 2014 in Jaysingpur (Dist. Kolhapur), Spearhead Security Service delivers disciplined manned guarding and facility solutions.",
-      statValue: "SINCE 2014",
-      statLabel: "Proprietorship Built on Integrity",
-      image: "/images/hero-team.jpg",
-    },
-    {
-      id: 2,
-      tag: "OUR CORE VALUES",
-      title: "VIGILANCE • DISCIPLINE • TRUST",
-      subtitle: "Serving Government, Semi-Government, MIDC Manufacturing, Healthcare, Banking, and University campuses.",
-      statValue: "2000+",
-      statLabel: "Active Guards & Facility Staff",
-      image: "/images/hero-guard.jpg",
-    },
-    {
-      id: 3,
-      tag: "SECTOR LEADERSHIP",
-      title: "190+ CLIENTS ACROSS 6 HUBS",
-      subtitle: "Trusted by Kirloskar Oil Engines, Unichem Labs, Grasim, Supreme Industries, Astral, Dalmia Sugar, and Sanjay Ghodawat University.",
-      statValue: "6 HUBS",
-      statLabel: "Kolhapur • Sangli • Pune • Mumbai • Goa • Belagavi",
-      image: "/images/service-industrial.jpg",
-    },
-    {
-      id: 4,
-      tag: "GET IN TOUCH",
-      title: "EXPERIENCE ZERO-GAP PROTECTION",
-      subtitle: `Connect with our Head Office today at ${COMPANY.mobileDisplay} or ${COMPANY.email}.`,
-      statValue: "96%",
-      statLabel: "Client Retention Rate",
-      image: "/images/service-facility.jpg",
-    },
-  ],
-  switch: [
-    {
-      id: 1,
-      tag: "WHY SWITCH TO SPEARHEAD?",
-      title: "TIRED OF SLEEPING GUARDS & ABSENTEEISM?",
-      subtitle: "Most agencies leave factory gates vulnerable during night shifts or fail statutory PF/ESIC audits.",
-      statValue: "0% GAP",
-      statLabel: "Guaranteed Shift Reliever Backup",
-      image: "/images/service-industrial.jpg",
-    },
-    {
-      id: 2,
-      tag: "THE SPEARHEAD DIFFERENCE",
-      title: "FIELD OFFICERS ON SURPRISE NIGHT PATROL",
-      subtitle: "Our Area Supervisors inspect sites unexpectedly at night, audit material registers, and resolve issues within 48 hours.",
-      statValue: "24×7",
-      statLabel: "Active Field Command",
-      image: "/images/training-drill.jpg",
-    },
-    {
-      id: 3,
-      tag: "SINGLE-WINDOW SAVINGS",
-      title: "SECURITY + HOUSEKEEPING + LABOUR",
-      subtitle: "Consolidate Security Guards, Lady Guards, Armed Guards, and Housekeeping under one compliant 1st-to-30th invoice.",
-      statValue: "08h / 12h",
-      statLabel: "Flexible Duty Shifts",
-      image: "/images/service-manpower.jpg",
-    },
-    {
-      id: 4,
-      tag: "MAKE THE SWITCH TODAY",
-      title: "FREE ON-SITE RISK AUDIT & QUOTATION",
-      subtitle: "Invite our Senior Security Officer for a complimentary vulnerability survey of your premises.",
-      statValue: "100%",
-      statLabel: "PASARA & Statutory Peace of Mind",
-      image: "/images/service-bouncer.jpg",
-    },
-  ],
-};
 
 interface PlayerProps {
   mode?: Exclude<VideoMode, null>;
@@ -173,14 +26,15 @@ interface PlayerProps {
 }
 
 export function CorporateAVPlayer({ mode = "corporate", inline = false }: PlayerProps) {
-  const { openQuoteModal, closeVideoModal } = useApp();
+  const { lang, openQuoteModal, closeVideoModal } = useApp();
   const [activeMode, setActiveMode] = useState<Exclude<VideoMode, null>>(mode);
   const [sceneIdx, setSceneIdx] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [muted, setMuted] = useState(true);
   const [progress, setProgress] = useState(0);
 
-  const scenes = DECKS[activeMode];
+  const ui = UI_COMMON_BY_LANG[lang];
+  const scenes = AV_DECKS_BY_LANG[lang][activeMode];
   const current = scenes[sceneIdx] || scenes[0];
 
   useEffect(() => {
@@ -207,7 +61,9 @@ export function CorporateAVPlayer({ mode = "corporate", inline = false }: Player
   const playChime = () => {
     if (muted || typeof window === "undefined") return;
     try {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       const ctx = new AudioCtx();
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
@@ -237,11 +93,11 @@ export function CorporateAVPlayer({ mode = "corporate", inline = false }: Player
         <div className="flex items-center gap-2">
           <img
             src={assetUrl("/images/spearhead-logo.png")}
-            alt="Spearhead Shield"
+            alt="Spearhead Security Service Shield"
             className="h-7 w-7 rounded bg-white p-0.5 object-contain"
           />
           <span className="text-xs font-bold tracking-wider text-sky-300 uppercase">
-            Spearhead Corporate AV Studio
+            {ui.avStudioTitle}
           </span>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
@@ -261,35 +117,35 @@ export function CorporateAVPlayer({ mode = "corporate", inline = false }: Player
                   : "bg-white/10 text-slate-300 hover:bg-white/20"
               }`}
             >
-              {m === "corporate" ? "Corporate AV" : m === "intro" ? "Introduction" : "Switch to Spearhead"}
+              {ui.avTabs[m]}
             </button>
           ))}
         </div>
       </div>
 
       {/* Main 16:9 Animated Viewport */}
-      <div className={`relative w-full overflow-hidden bg-slate-950 ${inline ? "aspect-[16/9] md:aspect-[21/9]" : "aspect-video"}`}>
-        {/* Animated Background Image with Ken Burns */}
+      <div
+        className={`relative w-full overflow-hidden bg-slate-950 ${
+          inline ? "aspect-[16/9] md:aspect-[21/9]" : "aspect-video"
+        }`}
+      >
         <img
-          key={`${activeMode}-${current.id}`}
+          key={`${lang}-${activeMode}-${current.id}`}
           src={assetUrl(current.image)}
           alt={current.title}
           className="h-full w-full object-cover opacity-45 animate-kenburns"
         />
 
-        {/* Brand Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#06134b]/95 via-[#0e1c5c]/80 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#040d33] via-transparent to-black/30" />
 
-        {/* Animated Shield Watermark Corner */}
         <div className="absolute right-4 top-4 hidden sm:flex items-center gap-2 rounded-full border border-white/20 bg-black/40 px-3 py-1 backdrop-blur-sm">
           <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
           <span className="text-[11px] font-semibold tracking-wider text-white">
-            SCENE {sceneIdx + 1} / {scenes.length}
+            {ui.avControls.scene} {sceneIdx + 1} / {scenes.length}
           </span>
         </div>
 
-        {/* Scene Content */}
         <div className="absolute inset-0 flex flex-col justify-center p-5 sm:p-8 md:p-10">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-1.5 rounded bg-[#21a9e1]/20 border border-[#21a9e1]/50 px-2.5 py-1 text-[10px] sm:text-xs font-bold tracking-widest text-sky-300 uppercase">
@@ -326,7 +182,9 @@ export function CorporateAVPlayer({ mode = "corporate", inline = false }: Player
                     <div className="text-base sm:text-xl font-extrabold text-amber-300 leading-none">
                       {current.statValue}
                     </div>
-                    <div className="text-[10px] sm:text-xs text-slate-200 mt-0.5">{current.statLabel}</div>
+                    <div className="text-[10px] sm:text-xs text-slate-200 mt-0.5">
+                      {current.statLabel}
+                    </div>
                   </div>
                 </div>
               )}
@@ -339,7 +197,7 @@ export function CorporateAVPlayer({ mode = "corporate", inline = false }: Player
                 }}
                 className="rounded bg-[#21a9e1] px-4 py-2.5 text-xs font-bold tracking-wider text-white uppercase shadow-lg hover:bg-amber-500 transition cursor-pointer"
               >
-                Request Free Survey
+                {ui.avControls.requestSurvey}
               </button>
             </div>
           </div>
@@ -348,7 +206,6 @@ export function CorporateAVPlayer({ mode = "corporate", inline = false }: Player
 
       {/* Interactive Player Controls */}
       <div className="bg-[#040d33] px-4 py-3">
-        {/* Progress bar */}
         <div className="mb-2.5 grid grid-cols-6 gap-1.5">
           {scenes.map((s, idx) => (
             <button
@@ -376,7 +233,7 @@ export function CorporateAVPlayer({ mode = "corporate", inline = false }: Player
               className="inline-flex items-center gap-1.5 rounded bg-white/10 px-3 py-1.5 font-semibold hover:bg-[#21a9e1] transition cursor-pointer"
             >
               {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-              {playing ? "Pause" : "Play"}
+              {playing ? ui.avControls.pause : ui.avControls.play}
             </button>
             <button
               type="button"
@@ -416,8 +273,14 @@ export function CorporateAVPlayer({ mode = "corporate", inline = false }: Player
               onClick={() => setMuted((m) => !m)}
               className="inline-flex items-center gap-1 rounded bg-white/10 px-2.5 py-1 hover:bg-white/20 transition cursor-pointer"
             >
-              {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5 text-sky-300" />}
-              <span className="text-[11px]">{muted ? "Muted" : "Chime On"}</span>
+              {muted ? (
+                <VolumeX className="h-3.5 w-3.5" />
+              ) : (
+                <Volume2 className="h-3.5 w-3.5 text-sky-300" />
+              )}
+              <span className="text-[11px]">
+                {muted ? ui.avControls.muted : ui.avControls.chimeOn}
+              </span>
             </button>
           </div>
         </div>

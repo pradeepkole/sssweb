@@ -3,7 +3,9 @@
 import React, { useState } from "react";
 import { CheckCircle2, MessageCircle, Send, ShieldCheck } from "lucide-react";
 import PageBanner from "@/components/PageBanner";
+import { useApp } from "@/context/LanguageContext";
 import { COMPANY } from "@/data/company";
+import { INNER_COPY } from "@/data/localizedInnerPages";
 
 const ROLES = [
   "Security Guard (Civilian)",
@@ -16,6 +18,9 @@ const ROLES = [
 ];
 
 export default function CareerPage() {
+  const { lang } = useApp();
+  const copy = INNER_COPY[lang].career;
+
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("Kolhapur / Jaysingpur");
@@ -51,29 +56,25 @@ export default function CareerPage() {
   return (
     <div>
       <PageBanner
-        title="Careers at Spearhead Security"
-        subtitle="Join 2000+ disciplined guards, ex-servicemen, supervisors, and facility staff with PF & ESIC benefits."
-        breadcrumb={[{ label: "Career" }]}
+        title={copy.bannerTitle}
+        subtitle={copy.bannerSub}
+        breadcrumb={[{ label: copy.bannerTitle }]}
       />
       <section className="py-12 bg-[#f7f7f7]">
         <div className="mx-auto max-w-6xl px-4 grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-6 space-y-5">
             <div className="mid-title">
-              <h2 className="text-2xl font-extrabold text-[#0e1c5c] uppercase">
-                Build a Respectable Security Career
-              </h2>
+              <h2 className="text-2xl font-extrabold text-[#0e1c5c] uppercase">{copy.heading}</h2>
             </div>
-            <p className="text-sm text-slate-700 leading-relaxed">
-              We value discipline, punctuality, and integrity. Every Spearhead team member receives statutory
-              Provident Fund (EPFO), ESIC medical coverage, proper uniform kit, and on-time bank salary transfers.
-            </p>
+            <p className="text-sm text-slate-700 leading-relaxed">{copy.intro}</p>
             <div className="rounded-lg bg-white p-5 border border-slate-200 space-y-2.5 text-sm">
-              <h3 className="font-bold text-[#0e1c5c] uppercase text-xs">Documents Required at Joining:</h3>
+              <h3 className="font-bold text-[#0e1c5c] uppercase text-xs">{copy.docsHeading}</h3>
               <ul className="space-y-1.5 text-xs text-slate-600">
-                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#21a9e1]" /> Aadhaar Card & PAN / Bank Passbook</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#21a9e1]" /> Police Verification / Local Address Proof</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#21a9e1]" /> Discharge Book (for Ex-Servicemen) & Arms Licence (if Armed)</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#21a9e1]" /> 4 Passport Photos & Education Certificate</li>
+                {copy.docs.map((doc) => (
+                  <li key={doc} className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-[#21a9e1]" /> {doc}
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
@@ -82,30 +83,31 @@ export default function CareerPage() {
             {done ? (
               <div className="rounded-lg bg-white p-6 text-center shadow-md border border-emerald-200">
                 <ShieldCheck className="mx-auto h-12 w-12 text-emerald-600" />
-                <h3 className="mt-3 text-lg font-bold text-[#0e1c5c]">Application Ready!</h3>
-                <p className="mt-2 text-xs text-slate-600">
-                  Click below to notify our HR Desk directly on WhatsApp for quick interview scheduling.
-                </p>
+                <h3 className="mt-3 text-lg font-bold text-[#0e1c5c]">{copy.doneTitle}</h3>
+                <p className="mt-2 text-xs text-slate-600">{copy.doneDesc}</p>
                 <a
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-4 inline-flex items-center gap-2 rounded bg-[#2bab1c] px-5 py-2.5 text-xs font-bold text-white"
                 >
-                  <MessageCircle className="h-4 w-4" /> Send Application on WhatsApp
+                  <MessageCircle className="h-4 w-4" /> {copy.waBtn}
                 </a>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="rounded-lg bg-white p-6 shadow-md border border-slate-200 space-y-3">
+              <form
+                onSubmit={handleSubmit}
+                className="rounded-lg bg-white p-6 shadow-md border border-slate-200 space-y-3"
+              >
                 <h3 className="text-base font-extrabold text-[#0e1c5c] uppercase border-b pb-2">
-                  Apply Online (HR Recruitment Desk)
+                  {copy.formHeading}
                 </h3>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Full Name *"
+                  placeholder={copy.namePh}
                   className="w-full rounded border border-slate-300 px-3 py-2 text-sm"
                 />
                 <input
@@ -113,7 +115,7 @@ export default function CareerPage() {
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="Mobile / WhatsApp Number *"
+                  placeholder={copy.phonePh}
                   className="w-full rounded border border-slate-300 px-3 py-2 text-sm"
                 />
                 <select
@@ -154,7 +156,7 @@ export default function CareerPage() {
                     type="submit"
                     className="inline-flex items-center justify-center gap-1.5 rounded bg-[#0e1c5c] py-2.5 text-xs font-bold text-white uppercase hover:bg-[#21a9e1] cursor-pointer"
                   >
-                    <Send className="h-3.5 w-3.5" /> Submit to HR
+                    <Send className="h-3.5 w-3.5" /> {copy.submitBtn}
                   </button>
                   <a
                     href={waUrl}
@@ -162,7 +164,7 @@ export default function CareerPage() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-1.5 rounded bg-[#2bab1c] py-2.5 text-xs font-bold text-white uppercase hover:bg-emerald-700"
                   >
-                    <MessageCircle className="h-3.5 w-3.5" /> WhatsApp HR
+                    <MessageCircle className="h-3.5 w-3.5" /> {copy.waBtn}
                   </a>
                 </div>
               </form>

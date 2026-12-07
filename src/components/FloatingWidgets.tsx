@@ -3,8 +3,12 @@
 import React, { useEffect, useState } from "react";
 import { ArrowUp, MessageCircle } from "lucide-react";
 import { COMPANY } from "@/data/company";
+import { useApp } from "@/context/LanguageContext";
+import { UI_COMMON_BY_LANG } from "@/data/localizedContent";
 
 export default function FloatingWidgets() {
+  const { lang } = useApp();
+  const ui = UI_COMMON_BY_LANG[lang];
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -23,7 +27,7 @@ export default function FloatingWidgets() {
         className="group flex items-center gap-2 rounded-full bg-[#2bab1c] px-4 py-2.5 text-xs font-bold text-white shadow-xl hover:bg-emerald-700 transition"
       >
         <MessageCircle className="h-5 w-5" />
-        <span className="hidden sm:inline">WhatsApp Us</span>
+        <span className="hidden sm:inline">{ui.whatsappFloat}</span>
       </a>
 
       {showTop && (
