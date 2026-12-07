@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+:root {
+  --navy-primary: #0e1c5c;
+  --navy-dark: #06134b;
+  --sky-accent: #21a9e1;
+  --blue-hover: #0174be;
+  --dropdown-bg: #e2eff4;
+  --facility-green: #0d5202;
+  --facility-card: #89d96a;
+  --whatsapp-green: #2bab1c;
+  --divider-grey: #626262;
+  --light-bg: #f7f7f7;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", "Noto Sans Devanagari", "Noto Sans Kannada", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #282828;
+  background-color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* Globe-style clip-path directional arrow button */
+.btn-arrow-navy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #0e1c5c;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.78rem 2.1rem 0.78rem 1.4rem;
+  clip-path: polygon(90% 0, 100% 50%, 90% 100%, 0 100%, 0 0);
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-arrow-navy:hover {
+  background-color: #21a9e1;
+  transform: translateX(2px);
+}
+
+.btn-arrow-grey {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #525252;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.78rem 2.1rem 0.78rem 1.4rem;
+  clip-path: polygon(90% 0, 100% 50%, 90% 100%, 0 100%, 0 0);
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-arrow-grey:hover {
+  background-color: #0e1c5c;
+  transform: translateX(2px);
+}
+
+/* Section heading vertical navy bar accent */
+.mid-title {
+  position: relative;
+  padding-left: 1rem;
+  border-left: 5px solid #0e1c5c;
+}
+
+/* Service card glow matching Globe Security */
+.service-card {
+  border-radius: 7px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.12);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  background: #ffffff;
+}
+
+.service-card:hover {
+  box-shadow: 0 0 18px rgba(33, 169, 225, 0.65);
+  transform: translateY(-4px);
+}
+
+/* Dropdown slide-down animation */
+@keyframes slideDownSlow {
+  from {
+    opacity: 0;
+    transform: scaleY(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+.nav-dropdown-anim {
+  transform-origin: top;
+  animation: slideDownSlow 0.22s ease-out forwards;
+}
+
+/* Marquee animation for Clients Logo strip */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Ken Burns slow zoom for Corporate AV Player */
+@keyframes kenBurnsZoom {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.1) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+.animate-kenburns {
+  animation: kenBurnsZoom 6.5s ease-out forwards;
+}
+
+/* Speech bubble tail for testimonials */
+.speech-bubble {
+  position: relative;
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -16px;
+  left: 40px;
+  border-width: 16px 16px 0 0;
+  border-style: solid;
+  border-color: #ffffff transparent transparent transparent;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.06));
+}
+
+/* Print / Save PDF styling for Brochure page */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}

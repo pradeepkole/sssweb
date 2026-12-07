@@ -1,0 +1,13 @@
+# Dependencies & Build Output
+node_modules/
+.next/
+out/
+
+# Environment & OS files
+.env*
+.DS_Store
+Thumbs.db
+
+# Sensitive / Raw Company Profile Photos (DO NOT push to GitHub!)
+20261204_*.jpg
+Glossy Spearhead Shield Emblem.png
